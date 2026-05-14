@@ -6,6 +6,7 @@ export type InsuranceCompany = {
   benefits: string[];
   rating: number;
   color: string;
+  quoteUrl: string;
 };
 
 export const insuranceData: InsuranceCompany[] = [
@@ -16,7 +17,8 @@ export const insuranceData: InsuranceCompany[] = [
     annualPremium: 936000,
     benefits: ["긴급출동 무제한", "다이렉트 10% 할인", "마일리지 환급"],
     rating: 4.6,
-    color: "#00A04A"
+    color: "#00A04A",
+    quoteUrl: "https://www.db-direct.co.kr/"
   },
   {
     company: "KB손해보험",
@@ -25,7 +27,8 @@ export const insuranceData: InsuranceCompany[] = [
     annualPremium: 984000,
     benefits: ["자녀 할인 특약", "블랙박스 할인", "24시간 상담"],
     rating: 4.5,
-    color: "#FFBC00"
+    color: "#FFBC00",
+    quoteUrl: "https://kb-direct.co.kr/"
   },
   {
     company: "삼성화재",
@@ -34,7 +37,8 @@ export const insuranceData: InsuranceCompany[] = [
     annualPremium: 1020000,
     benefits: ["애니카 출동 1위", "안전운전 할인", "프리미엄 보장"],
     rating: 4.7,
-    color: "#1428A0"
+    color: "#1428A0",
+    quoteUrl: "https://d.samsungfire.com/promotion/direct_car.html"
   },
   {
     company: "네이버페이 보험",
@@ -43,7 +47,8 @@ export const insuranceData: InsuranceCompany[] = [
     annualPremium: 900000,
     benefits: ["네이버페이 5% 적립", "간편 가입", "비대면 100%"],
     rating: 4.4,
-    color: "#03C75A"
+    color: "#03C75A",
+    quoteUrl: "https://insurance.pay.naver.com/"
   }
 ];
 

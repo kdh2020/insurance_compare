@@ -162,6 +162,7 @@ function normalizeQuote(quote: StandardInsuranceQuote): InsuranceCompany {
     color: quote.brandColor ?? quote.color ?? "#3182F6",
     rating: quote.rating ?? 4.3
   };
+  const fallbackCompany = insuranceData.find((item) => item.company === company);
   const annualPremium = quote.annualPremium ?? quote.premium?.annual ?? 0;
   const monthlyPremium = quote.monthlyPremium ?? quote.premium?.monthly ?? Math.round(annualPremium / 12);
 
@@ -172,7 +173,8 @@ function normalizeQuote(quote: StandardInsuranceQuote): InsuranceCompany {
     annualPremium: annualPremium || monthlyPremium * 12,
     benefits: quote.benefits ?? quote.discounts ?? ["온라인 가입", "표준 보장", "다이렉트 할인"],
     rating: quote.rating ?? meta.rating,
-    color: quote.brandColor ?? quote.color ?? meta.color
+    color: quote.brandColor ?? quote.color ?? meta.color,
+    quoteUrl: quote.joinUrl ?? fallbackCompany?.quoteUrl ?? "https://www.e-insmarket.or.kr/"
   };
 }
 

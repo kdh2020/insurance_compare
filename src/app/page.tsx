@@ -47,7 +47,7 @@ export default function Home() {
               1분만에 자동차 보험료 비교하기
             </h1>
             <p className="max-w-xl text-lg font-semibold leading-8 text-toss-sub">
-              네이버페이, DB손해보험, KB손해보험, 삼성화재의 예시 보험료를 한 화면에서 비교하고 가입 채널로 이동하세요.
+              네이버페이, DB손해보험, KB손해보험, 삼성화재의 예시 보험료를 한 화면에서 확인하고 공식 견적 채널로 이동하세요.
             </p>
           </div>
           <Card className="glass-panel max-w-xl">
@@ -130,7 +130,7 @@ export default function Home() {
           <Link href="/quote">지금 비교하기</Link>
         </Button>
       </div>
-      <Toast message="상세 입력 페이지에서 정확한 비교를 이어갈 수 있어요." open={toastOpen} />
+      <Toast message="상세 입력 후 공식 견적 채널로 이어갈 수 있어요." open={toastOpen} />
       <SiteFooter />
     </main>
   );

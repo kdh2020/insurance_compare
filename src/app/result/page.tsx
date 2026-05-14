@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Check, ChevronRight, Star } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { Check, ExternalLink, Star } from "lucide-react";
+import { useMemo } from "react";
 import { CountUp } from "@/components/count-up";
 import { Disclaimer } from "@/components/disclaimer";
 import { ResultChart } from "@/components/result-chart";
@@ -11,53 +11,22 @@ import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { coverageRows, insuranceData } from "@/lib/insurance-data";
-import type { InsuranceCompany } from "@/lib/insurance-data";
 import { formatWon } from "@/lib/utils";
 
 export default function ResultPage() {
-  const [quotes, setQuotes] = useState<InsuranceCompany[]>(insuranceData);
-  const [isLoading, setIsLoading] = useState(true);
-  const [notice, setNotice] = useState("표시된 금액은 예시이며 실제 견적과 다를 수 있습니다.");
+  const quotes = insuranceData;
   const bestPremium = useMemo(() => Math.min(...quotes.map((item) => item.monthlyPremium)), [quotes]);
-
-  useEffect(() => {
-    const savedPayload = localStorage.getItem("insuranceQuoteRequest");
-    let payload = {};
-
-    try {
-      payload = savedPayload ? JSON.parse(savedPayload) : {};
-    } catch {
-      payload = {};
-    }
-
-    fetch("/api/quotes", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(payload)
-    })
-      .then((response) => response.json())
-      .then((data: { notice?: string; quotes?: InsuranceCompany[] }) => {
-        if (data.quotes?.length) {
-          setQuotes(data.quotes);
-        }
-
-        if (data.notice) {
-          setNotice(data.notice);
-        }
-      })
-      .finally(() => setIsLoading(false));
-  }, []);
 
   return (
     <main className="min-h-screen bg-toss-bg">
       <section className="mx-auto max-w-7xl px-5 py-8 md:py-14">
         <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-sm font-extrabold text-toss-blue">자동차 보험료 비교 결과</p>
-            <h1 className="mt-3 text-4xl font-extrabold tracking-normal text-toss-text md:text-5xl">월 보험료를 한눈에 비교하세요</h1>
-            <p className="mt-4 text-lg font-semibold text-toss-sub">{notice}</p>
+            <p className="text-sm font-extrabold text-toss-blue">공식 견적 채널 모아보기</p>
+            <h1 className="mt-3 text-4xl font-extrabold tracking-normal text-toss-text md:text-5xl">보험사 공식 견적으로 이어집니다</h1>
+            <p className="mt-4 text-lg font-semibold leading-8 text-toss-sub">
+              아래 금액은 비교 UI를 위한 예시입니다. 정확한 보험료 계산과 가입은 각 보험사 공식 페이지에서 진행하세요.
+            </p>
           </div>
           <Button asChild variant="secondary">
             <Link href="/quote">조건 다시 입력</Link>
@@ -67,22 +36,7 @@ export default function ResultPage() {
         <Disclaimer />
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {isLoading
-            ? Array.from({ length: 4 }).map((_, index) => (
-                <Card key={index} className="relative">
-                  <CardContent className="flex min-h-[420px] flex-col gap-6">
-                    <div className="h-14 w-40 animate-pulse rounded-2xl bg-slate-100" />
-                    <div className="h-10 w-44 animate-pulse rounded-xl bg-slate-100" />
-                    <div className="grid gap-3">
-                      <div className="h-5 w-full animate-pulse rounded-lg bg-slate-100" />
-                      <div className="h-5 w-4/5 animate-pulse rounded-lg bg-slate-100" />
-                      <div className="h-5 w-3/4 animate-pulse rounded-lg bg-slate-100" />
-                    </div>
-                    <div className="mt-auto h-14 animate-pulse rounded-2xl bg-slate-100" />
-                  </CardContent>
-                </Card>
-              ))
-            : quotes
+          {quotes
             .slice()
             .sort((a, b) => a.monthlyPremium - b.monthlyPremium)
             .map((item) => {
@@ -108,11 +62,11 @@ export default function ResultPage() {
                     </div>
 
                     <div>
-                      <p className="text-sm font-bold text-toss-sub">월 보험료</p>
+                      <p className="text-sm font-bold text-toss-sub">예시 월 보험료</p>
                       <p className="mt-2 text-4xl font-extrabold text-toss-text">
                         <CountUp value={item.monthlyPremium} />원
                       </p>
-                      <p className="mt-2 text-base font-bold text-toss-sub">연 {formatWon(item.annualPremium)}원</p>
+                      <p className="mt-2 text-base font-bold text-toss-sub">예시 연 {formatWon(item.annualPremium)}원</p>
                     </div>
 
                     <ul className="mt-7 grid gap-3">
@@ -124,9 +78,11 @@ export default function ResultPage() {
                       ))}
                     </ul>
 
-                    <Button className="mt-auto w-full" variant="gradient">
-                      가입하기
-                      <ChevronRight className="h-5 w-5" aria-hidden />
+                    <Button asChild className="mt-auto w-full" variant="gradient">
+                      <a href={item.quoteUrl} target="_blank" rel="noopener noreferrer">
+                        공식 견적 받기
+                        <ExternalLink className="h-5 w-5" aria-hidden />
+                      </a>
                     </Button>
                   </CardContent>
                 </Card>
@@ -138,7 +94,7 @@ export default function ResultPage() {
           <Card>
             <CardContent>
               <h2 className="text-2xl font-extrabold text-toss-text">가격 비교 차트</h2>
-              <p className="mt-2 text-sm font-bold text-toss-sub">월 보험료 기준</p>
+              <p className="mt-2 text-sm font-bold text-toss-sub">예시 월 보험료 기준</p>
               <ResultChart data={quotes} />
             </CardContent>
           </Card>
