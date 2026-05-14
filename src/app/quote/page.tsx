@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ProgressBar } from "@/components/ui/progress-bar";
+import type { QuoteRequest } from "@/lib/insmarket";
 
 type QuoteField = {
   name: string;
@@ -67,6 +68,7 @@ const steps: QuoteStep[] = [
 
 export default function QuotePage() {
   const [step, setStep] = useState(0);
+  const [formData, setFormData] = useState<QuoteRequest>({});
   const [toastOpen, setToastOpen] = useState(false);
   const progress = useMemo(() => ((step + 1) / steps.length) * 100, [step]);
   const currentStep = steps[step];
@@ -78,6 +80,7 @@ export default function QuotePage() {
       return;
     }
 
+    localStorage.setItem("insuranceQuoteRequest", JSON.stringify(formData));
     setToastOpen(true);
     window.setTimeout(() => setToastOpen(false), 1600);
     window.setTimeout(() => {
@@ -127,7 +130,17 @@ export default function QuotePage() {
                     {currentStep.fields.map((field) => (
                       <label key={field.name} className="grid gap-2">
                         <span className="text-sm font-extrabold text-toss-text">{field.label}</span>
-                        <Input placeholder={field.placeholder} inputMode={field.inputMode} />
+                        <Input
+                          placeholder={field.placeholder}
+                          inputMode={field.inputMode}
+                          value={formData[field.name as keyof QuoteRequest] ?? ""}
+                          onChange={(event) =>
+                            setFormData((value) => ({
+                              ...value,
+                              [field.name]: event.target.value
+                            }))
+                          }
+                        />
                       </label>
                     ))}
                   </div>
