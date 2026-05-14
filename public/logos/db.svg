@@ -1,0 +1,6 @@
+<svg width="180" height="64" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="180" height="64" rx="18" fill="#F4FFF8"/>
+  <circle cx="32" cy="32" r="18" fill="#00A04A"/>
+  <path d="M24 25H33C39 25 43 28 43 32C43 36 39 39 33 39H24V25ZM30 30V34H33C35 34 36 33 36 32C36 31 35 30 33 30H30Z" fill="white"/>
+  <text x="62" y="39" font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#00A04A">DB손해보험</text>
+</svg>

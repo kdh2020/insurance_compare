@@ -1,0 +1,6 @@
+<svg width="180" height="64" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="180" height="64" rx="18" fill="#EEFFF6"/>
+  <rect x="15" y="15" width="36" height="36" rx="11" fill="#03C75A"/>
+  <path d="M24 23H31L38 33V23H44V42H37L30 32V42H24V23Z" fill="white"/>
+  <text x="62" y="39" font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#03C75A">네이버페이</text>
+</svg>

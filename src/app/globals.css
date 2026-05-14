@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 220 33% 98%;
+  --foreground: 222 23% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 23% 13%;
+  --primary: 214 92% 58%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 14% 96%;
+  --secondary-foreground: 222 23% 13%;
+  --muted: 220 14% 96%;
+  --muted-foreground: 216 11% 59%;
+  --accent: 169 79% 46%;
+  --accent-foreground: 222 23% 13%;
+  --border: 220 17% 91%;
+  --input: 220 17% 91%;
+  --ring: 214 92% 58%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: #f9fafb;
+  color: #191f28;
+  font-family: var(--font-pretendard), Pretendard, system-ui, sans-serif;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+}
